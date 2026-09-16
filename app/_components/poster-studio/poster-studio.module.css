@@ -1,0 +1,24 @@
+.appShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(360px, 440px) minmax(660px, 1fr);
+}
+
+@media (max-width: 1280px) {
+  .appShell {
+    grid-template-columns: 390px minmax(590px, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .appShell {
+    display: block;
+  }
+}
+
+@media print {
+  .appShell {
+    display: block;
+    min-height: 0;
+  }
+}
