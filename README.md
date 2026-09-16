@@ -59,3 +59,15 @@ app/_components/poster-studio/lib/constants.ts
 Her kan du blant annet endre standarddato, sted, agenda og sponsorlogo. Utformingen av redigeringspanelet og plakaten ligger i CSS-modulene i `app/_components/poster-studio/`.
 
 Importerfunksjonen støtter BartJS-arrangementer på Meetup. Den henter informasjon fra arrangementsiden og fyller ut feltene i plakaten automatisk.
+
+## Docker
+
+```bash
+docker compose build    # bygg containeren
+docker compose up -d    # kjør containeren
+docker compose down     # stopp containeren
+```
+
+## Lisens
+
+MIT
