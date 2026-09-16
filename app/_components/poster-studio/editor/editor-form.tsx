@@ -40,7 +40,7 @@ export default function EditorForm({
               name="event-url"
               type="url"
               value={values.eventUrl}
-              placeholder="https://…"
+              placeholder="https://www.meetup.com/bartjs/…"
               onPaste={() => setHasPastedEventUrl(true)}
               onChange={(event) => update("eventUrl")(event.target.value)}
             />
