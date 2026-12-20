@@ -240,6 +240,18 @@
   opacity: 0.35;
 }
 
+.importStatus {
+  color: #686d6a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.aiDisclosure {
+  color: #686d6a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .fileInput {
   padding: 7px !important;
   font-size: 12px;

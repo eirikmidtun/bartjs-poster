@@ -23,6 +23,13 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
+# NEXT_PUBLIC_* values are embedded into the browser bundle during the build.
+# Keep the optional local WebLLM feature disabled unless explicitly enabled.
+ARG NEXT_PUBLIC_ENABLE_WEBLLM_SUMMARIES=false
+ARG NEXT_PUBLIC_WEBLLM_MODEL_ID=Qwen3.5-4B-q4f16_1-MLC
+ENV NEXT_PUBLIC_ENABLE_WEBLLM_SUMMARIES=$NEXT_PUBLIC_ENABLE_WEBLLM_SUMMARIES
+ENV NEXT_PUBLIC_WEBLLM_MODEL_ID=$NEXT_PUBLIC_WEBLLM_MODEL_ID
+
 RUN pnpm build
 
 FROM node:26-slim AS runner

@@ -1,5 +1,10 @@
 import { DownloadSimple } from "@phosphor-icons/react";
-import type { AgendaItem, FormActions, FormValues } from "../lib/types";
+import type {
+  AgendaItem,
+  FormActions,
+  FormValues,
+  MeetupImportProgress,
+} from "../lib/types";
 import EditorForm from "./editor-form";
 import styles from "./editor.module.css";
 
@@ -7,6 +12,7 @@ type EditorProps = FormValues & {
   agenda: AgendaItem[];
   isExporting: boolean;
   isScraping: boolean;
+  importProgress: MeetupImportProgress;
   exportMessage: string;
   actions: FormActions;
 };
@@ -58,6 +64,7 @@ export default function PosterEditor({
   agenda,
   isExporting,
   isScraping,
+  importProgress,
   exportMessage,
   actions,
   ...values
@@ -69,6 +76,7 @@ export default function PosterEditor({
         {...values}
         agenda={agenda}
         isScraping={isScraping}
+        importProgress={importProgress}
         actions={actions}
       />
       <EditorActions

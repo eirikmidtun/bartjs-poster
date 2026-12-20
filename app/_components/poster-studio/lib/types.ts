@@ -12,6 +12,20 @@ export type FormValues = {
   eventUrl: string;
 };
 
+export type MeetupImportStage =
+  | "idle"
+  | "fetching"
+  | "downloading-model"
+  | "loading-model"
+  | "summarizing"
+  | "complete"
+  | "error";
+
+export type MeetupImportProgress = {
+  stage: MeetupImportStage;
+  progress: number | null;
+};
+
 export type FormActions = {
   onChange: <K extends keyof FormValues>(
     field: K,

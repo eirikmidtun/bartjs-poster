@@ -8,12 +8,16 @@ type PreviewProps = PosterContent & {
   posterRef: React.RefObject<HTMLDivElement | null>;
   scalerRef: React.RefObject<HTMLDivElement | null>;
   posterScale: number;
+  isGeneratingDescription: boolean;
+  descriptionGenerationLabel: string;
 };
 
 export default function PosterPreview({
   posterRef,
   scalerRef,
   posterScale,
+  isGeneratingDescription,
+  descriptionGenerationLabel,
   ...content
 }: PreviewProps) {
   return (
@@ -21,7 +25,7 @@ export default function PosterPreview({
       <div className={styles.previewHeader}>
         <div>
           <span className={styles.eyebrow}>Forhåndsvisning</span>
-          <h2 id="preview-title">Fast A-format</h2>
+          <h2 id="preview-title">A4-format</h2>
         </div>
         <span className={styles.liveStatus}>
           <i aria-hidden="true" /> Oppdateres direkte
@@ -53,6 +57,13 @@ export default function PosterPreview({
           />
           <PosterFooter sponsorLogo={content.sponsorLogo} />
         </div>
+        {isGeneratingDescription ? (
+          <div className={styles.descriptionLoadingOverlay}>
+            <span className={styles.descriptionSpinner} aria-hidden="true" />
+            <strong>KI lager beskrivelsen</strong>
+            <span>{descriptionGenerationLabel}</span>
+          </div>
+        ) : null}
       </div>
     </section>
   );

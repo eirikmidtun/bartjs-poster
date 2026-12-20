@@ -1,6 +1,10 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_ENABLE_WEBLLM_SUMMARIES: ${NEXT_PUBLIC_ENABLE_WEBLLM_SUMMARIES:-false}
+        NEXT_PUBLIC_WEBLLM_MODEL_ID: ${NEXT_PUBLIC_WEBLLM_MODEL_ID:-Qwen3.5-4B-q4f16_1-MLC}
     ports:
       - "${APP_PORT:-3000}:3000"
     environment:

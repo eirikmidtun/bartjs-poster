@@ -15,6 +15,7 @@ export default function PosterStudio() {
     content,
     isExporting,
     isScraping,
+    importProgress,
     exportMessage,
     posterRef,
     actions,
@@ -23,6 +24,20 @@ export default function PosterStudio() {
   const qrCode = usePosterQrCode(values.eventUrl);
   const posterScale = usePosterScale(posterScalerRef);
   const previewContent = useDeferredValue({ ...content, qrCode });
+  const isGeneratingDescription =
+    importProgress.stage === "downloading-model" ||
+    importProgress.stage === "loading-model" ||
+    importProgress.stage === "summarizing";
+  const modelPercentage =
+    importProgress.progress === null
+      ? ""
+      : ` ${Math.round(importProgress.progress * 100)} %`;
+  const descriptionGenerationLabel =
+    importProgress.stage === "downloading-model"
+      ? `Laster ned lokal KI-modell, kun første gang${modelPercentage} …`
+      : importProgress.stage === "loading-model"
+        ? `Starter lokal KI-modell${modelPercentage} …`
+        : "Skriver arrangementsbeskrivelsen …";
 
   return (
     <main className={styles.appShell}>
@@ -31,6 +46,7 @@ export default function PosterStudio() {
         agenda={agenda}
         isExporting={isExporting}
         isScraping={isScraping}
+        importProgress={importProgress}
         exportMessage={exportMessage}
         actions={{
           onChange: actions.updateValue,
@@ -48,6 +64,8 @@ export default function PosterStudio() {
         posterRef={posterRef}
         scalerRef={posterScalerRef}
         posterScale={posterScale}
+        isGeneratingDescription={isGeneratingDescription}
+        descriptionGenerationLabel={descriptionGenerationLabel}
       />
     </main>
   );

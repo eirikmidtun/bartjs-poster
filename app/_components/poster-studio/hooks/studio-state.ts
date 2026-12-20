@@ -78,6 +78,22 @@ export function usePosterStudioState() {
     [],
   );
 
+  const applyMeetupSummary = useCallback(
+    (
+      summary: string,
+      originalDescription: string,
+      importedEventUrl: string,
+    ) => {
+      setValues((current) =>
+        current.description === originalDescription &&
+        current.eventUrl === importedEventUrl
+          ? { ...current, description: summary }
+          : current,
+      );
+    },
+    [],
+  );
+
   const resetStudio = useCallback(() => {
     setValues(DEFAULT_VALUES);
     setAgenda(DEFAULT_AGENDA);
@@ -94,6 +110,7 @@ export function usePosterStudioState() {
     removeAgendaItem,
     handleLogoUpload,
     applyMeetupResult,
+    applyMeetupSummary,
     resetStudio,
   };
 }

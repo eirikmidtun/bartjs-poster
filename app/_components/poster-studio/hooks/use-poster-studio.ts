@@ -31,14 +31,16 @@ export function usePosterStudio() {
     removeAgendaItem,
     handleLogoUpload,
     applyMeetupResult,
+    applyMeetupSummary,
     resetStudio,
   } = usePosterStudioState();
   const [exportMessage, setExportMessage] = useState("");
   const posterRef = useRef<HTMLDivElement>(null);
 
-  const { isScraping, scrapeMeetup } = useMeetupImport({
+  const { isScraping, importProgress, scrapeMeetup } = useMeetupImport({
     eventUrl: values.eventUrl,
     onSuccess: applyMeetupResult,
+    onSummary: applyMeetupSummary,
     onMessage: setExportMessage,
   });
   const { isExporting, downloadPoster } = usePosterExport({
@@ -100,6 +102,7 @@ export function usePosterStudio() {
     content,
     isExporting,
     isScraping,
+    importProgress,
     exportMessage,
     posterRef,
     actions,

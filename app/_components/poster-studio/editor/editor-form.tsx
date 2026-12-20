@@ -1,19 +1,27 @@
 import { useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import { LinkSimple } from "@phosphor-icons/react";
-import type { AgendaItem, FormActions, FormValues } from "../lib/types";
+import { WEBLLM_SUMMARIES_ENABLED } from "../ai/config";
+import type {
+  AgendaItem,
+  FormActions,
+  FormValues,
+  MeetupImportProgress,
+} from "../lib/types";
 import AgendaEditor from "./agenda-editor";
 import styles from "./editor.module.css";
 
 type EditorFormProps = FormValues & {
   agenda: AgendaItem[];
   isScraping: boolean;
+  importProgress: MeetupImportProgress;
   actions: FormActions;
 };
 
 export default function EditorForm({
   agenda,
   isScraping,
+  importProgress,
   actions,
   ...values
 }: EditorFormProps) {
@@ -22,6 +30,7 @@ export default function EditorForm({
     <K extends keyof FormValues>(field: K) =>
     (value: FormValues[K]) =>
       actions.onChange(field, value);
+  const importStatus = getImportStatus(importProgress);
 
   return (
     <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
@@ -60,10 +69,24 @@ export default function EditorForm({
                   aria-hidden="true"
                   unoptimized
                 />
-                <span>{isScraping ? "Henter …" : "Last inn"}</span>
+                <span>{isScraping ? importStatus : "Last inn"}</span>
               </button>
             ) : null}
           </div>
+          {isScraping ? (
+            <span
+              className={styles.importStatus}
+              role="status"
+              aria-live="polite"
+            >
+              {importStatus}
+            </span>
+          ) : null}
+          {WEBLLM_SUMMARIES_ENABLED ? (
+            <span className={styles.aiDisclosure}>
+              Første gang lastes en KI-modell på opptil ca. 3 GB ned og lagres i nettleseren, så det kan ta noen minutter. Neste gang går det raskt. Krever WebGPU.
+            </span>
+          ) : null}
         </label>
         <label>
           <span>Sponsorlogo</span>
@@ -152,4 +175,16 @@ export default function EditorForm({
       />
     </form>
   );
+}
+
+function getImportStatus({ stage, progress }: MeetupImportProgress) {
+  const percentage =
+    progress === null ? "" : ` ${Math.round(progress * 100)} %`;
+  if (stage === "downloading-model") {
+    return `Laster ned KI-modell (kun første gang)${percentage} …`;
+  }
+  if (stage === "loading-model") return `Starter KI-modell${percentage} …`;
+  if (stage === "summarizing") return "Oppsummerer lokalt …";
+  if (stage === "fetching") return "Henter arrangement …";
+  return "Arbeider …";
 }
