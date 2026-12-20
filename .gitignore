@@ -11,3 +11,13 @@ next-env.d.ts
 # Environment variables
 .env*
 !.env.example
+
+# OS
+.DS_Store
+
+# Editor and local tooling
+.vscode/
+.claude/
+
+# Local files unrelated to this project
+/emudhra-rapport/
